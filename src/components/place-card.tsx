@@ -37,11 +37,10 @@ export function PlaceCard({ place }: { place: Place }) {
             <h3 className="font-display font-bold text-lg text-stone-900 group-hover:text-red-600 transition-colors line-clamp-1">
               {place.name}
             </h3>
-            {isOpen ? (
-              <Badge variant="outline" className="text-green-600 border-green-300 shrink-0 text-xs">
-                Abierto
-              </Badge>
-            ) : (
+            {/* 1 dic 2026: `status === "open"` dice que el negocio opera, no que esté abierto
+                ahora. Decía "Abierto" a todos a cualquier hora (1,000 en /directorio a las 6 AM).
+                Sin horario calculado no se dice "Abierto"; "Cerrado" solo si dejó de operar. */}
+            {!isOpen && (
               <Badge variant="outline" className="text-red-600 border-red-300 shrink-0 text-xs">
                 Cerrado
               </Badge>
