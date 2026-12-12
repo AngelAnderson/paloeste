@@ -352,7 +352,7 @@
   function el(id){return document.getElementById(id)||{innerHTML:'',textContent:'',querySelectorAll:function(){return[];},addEventListener:function(){},appendChild:function(){},style:{}};}
 
   // ---- Sync con Supabase (cross-device, no rompe el modo offline) ----
-  var SYNC={url:'https://vprjteqgmanntvisjrvp.supabase.co/functions/v1/tablero', pin:'tab_442a1268c1434e3894779d73', on:true};
+  var SYNC={url:'', pin:'', on:false}; // 12 dic 2026: la funcion tablero se borro (traia el PIN escrito); el tablero guarda solo en este navegador
   function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
   function applyLocal(key,val){localStorage.setItem(key,val);var box=document.getElementById(key);if(box){box.checked=(val==='1');var lab=box.parentNode&&box.parentNode.querySelector('label');if(lab)lab.className=(val==='1')?'done':'';}}
   function syncPush(k,v,day){if(!SYNC.on)return;var o={};o[k]=Number(v);fetch(SYNC.url,{method:'POST',headers:{'Content-Type':'application/json','x-tablero-pin':SYNC.pin},body:JSON.stringify({day:day||iso(hoy),checks:o})}).catch(function(){});}
