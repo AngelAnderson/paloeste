@@ -1,6 +1,21 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // 15 dic 2026: paloeste no mandaba ningún encabezado de seguridad. Los mismos 3 que ya usa el Mapa
+  // (vercel.json de MapaDeCaboRojo): que no lo metan en un marco ajeno, que el navegador no adivine
+  // tipos de archivo, y que al salir del sitio solo viaje el origen.
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
